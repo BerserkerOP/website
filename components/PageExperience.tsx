@@ -36,6 +36,10 @@ export function FirstVisitIntro() {
   const [preview,setPreview]=useState('light');
   const scrollToHero=()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;};
   useEffect(()=>{
+    const seenKey='halftonemotion-atmosphere-chosen';
+    let seen=false;
+    try{seen=Boolean(window.localStorage.getItem(seenKey));}catch{}
+    if(seen)return;
     setVisible(true);
     const firstFrame=requestAnimationFrame(()=>{scrollToHero();requestAnimationFrame(scrollToHero)});
     ['/clear-sky.webp','/cloud-original.webp'].forEach(src=>{const img=new Image();img.src=src});
@@ -50,6 +54,7 @@ export function FirstVisitIntro() {
   },[visible]);
   const choose=(theme:string)=>{
     if(closing)return;
+    try{window.localStorage.setItem('halftonemotion-atmosphere-chosen','1');}catch{}
     setTheme(theme);setPreview(theme);setClosing(true);
     timer.current=setTimeout(()=>{dialog.current?.close();setVisible(false);scrollToHero();requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollToHero();document.querySelector<HTMLAnchorElement>('.wordmark')?.focus({preventScroll:true})}))},reduceMotion?0:450);
   };
