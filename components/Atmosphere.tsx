@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {useReducedMotion} from 'framer-motion';
+import {Pause, Play, Volume2, VolumeX} from 'lucide-react';
 
 export function HeroAtmosphere(){
   const ref=useRef<HTMLDivElement>(null);
@@ -30,28 +31,65 @@ export function HeroAtmosphere(){
 export function HeroVideo(){
   const ref=useRef<HTMLVideoElement>(null);
   const reduce=useReducedMotion();
+  const [muted,setMuted]=useState(true);
+  const [paused,setPaused]=useState(false);
+
   useEffect(()=>{
     const v=ref.current;
     if(!v) return;
-    if(reduce){v.pause();return;}
+    if(reduce){v.pause();setPaused(true);return;}
     v.muted=true;
     const p=v.play();
-    if(p&&typeof p.catch==='function') p.catch(()=>{});
+    if(p&&typeof p.catch==='function') p.catch(()=>setPaused(true));
   },[reduce]);
+
+  const toggleMute=()=>{
+    const v=ref.current;
+    if(!v) return;
+    const next=!muted;
+    v.muted=next;
+    setMuted(next);
+    if(paused){
+      v.play().then(()=>setPaused(false)).catch(()=>{});
+    }
+  };
+
+  const togglePlay=()=>{
+    const v=ref.current;
+    if(!v) return;
+    if(v.paused){
+      v.play().then(()=>setPaused(false)).catch(()=>{});
+    }else{
+      v.pause();
+      setPaused(true);
+    }
+  };
+
   return (
-    <div className="hero-video-bg" aria-hidden="true">
-      <video
-        ref={ref}
-        src="/hero-bg.mp4"
-        poster="/clear-sky.webp"
-        autoPlay={!reduce}
-        muted
-        loop
-        playsInline
-        preload="auto"
-      />
-      <span className="hero-video-scrim"/>
-    </div>
+    <>
+      <div className="hero-video-bg" aria-hidden="true">
+        <video
+          ref={ref}
+          src="/hero-bg.mp4"
+          poster="/clear-sky.webp"
+          autoPlay={!reduce}
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
+        <span className="hero-video-scrim"/>
+      </div>
+      <div className="hero-video-controls" role="group" aria-label="Background video controls">
+        <button type="button" onClick={toggleMute} aria-label={muted?'Unmute background video':'Mute background video'} title={muted?'Turn sound on':'Mute'}>
+          {muted?<VolumeX size={15}/>:<Volume2 size={15}/>}
+          <span className="mono">{muted?'SOUND':'MUTE'}</span>
+        </button>
+        <button type="button" onClick={togglePlay} aria-label={paused?'Play background video':'Pause background video'} title={paused?'Play':'Pause'}>
+          {paused?<Play size={15} fill="currentColor"/>:<Pause size={15}/>}
+        </button>
+      </div>
+    </>
   );
 }
 
