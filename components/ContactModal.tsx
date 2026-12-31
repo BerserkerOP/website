@@ -89,8 +89,10 @@ export default function ContactModal() {
                     >
                       <svg className="w-8 h-8 text-[#34C759]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <motion.path 
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
+                          pathLength={1}
+                          strokeDasharray={1}
+                          initial={{ strokeDashoffset: 1 }}
+                          animate={{ strokeDashoffset: 0 }}
                           transition={{ delay: 0.5, duration: 0.5, ease: "easeOut" }}
                           strokeLinecap="round" 
                           strokeLinejoin="round" 

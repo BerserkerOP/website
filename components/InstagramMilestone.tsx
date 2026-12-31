@@ -123,8 +123,10 @@ export default function InstagramMilestone() {
                   stroke="url(#chartLineGradient)"
                   strokeWidth="2"
                   strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
+                  pathLength={1}
+                  strokeDasharray={1}
+                  initial={{ strokeDashoffset: 1 }}
+                  animate={{ strokeDashoffset: 0 }}
                   transition={{ duration: 1.5, ease: "easeOut", delay: 0.1 }}
                 />
                 
