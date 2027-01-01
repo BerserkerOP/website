@@ -37,8 +37,13 @@ export function HeroVideo(){
   useEffect(()=>{
     const v=ref.current;
     if(!v) return;
-    if(reduce){v.pause();setPaused(true);return;}
+    // Set both DOM property and attribute so iOS Safari allows muted inline autoplay reliably.
+    v.defaultMuted=true;
     v.muted=true;
+    v.setAttribute('muted','');
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    if(reduce){v.pause();setPaused(true);return;}
     const p=v.play();
     if(p&&typeof p.catch==='function') p.catch(()=>setPaused(true));
   },[reduce]);
@@ -68,27 +73,38 @@ export function HeroVideo(){
   return (
     <>
       <div className="hero-video-bg" aria-hidden="true">
-        <video
-          ref={ref}
-          src="/hero-bg.mp4"
-          poster="/clear-sky.webp"
-          autoPlay={!reduce}
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
+        {reduce ? (
+          <img
+            className="hero-still-frame"
+            src="/clear-sky.webp"
+            alt=""
+            decoding="async"
+          />
+        ) : (
+          <video
+            ref={ref}
+            src="/hero-bg.mp4"
+            poster="/clear-sky.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        )}
         <span className="hero-video-scrim"/>
       </div>
-      <div className="hero-video-controls" role="group" aria-label="Background video controls">
-        <button type="button" onClick={toggleMute} aria-label={muted?'Unmute background video':'Mute background video'} title={muted?'Turn sound on':'Mute'}>
-          {muted?<VolumeX size={15}/>:<Volume2 size={15}/>}
-          <span className="mono">{muted?'SOUND':'MUTE'}</span>
-        </button>
-        <button type="button" onClick={togglePlay} aria-label={paused?'Play background video':'Pause background video'} title={paused?'Play':'Pause'}>
-          {paused?<Play size={15} fill="currentColor"/>:<Pause size={15}/>}
-        </button>
-      </div>
+      {!reduce && (
+        <div className="hero-video-controls" role="group" aria-label="Background video controls">
+          <button type="button" onClick={toggleMute} aria-label={muted?'Unmute background video':'Mute background video'} title={muted?'Turn sound on':'Mute'}>
+            {muted?<VolumeX size={15}/>:<Volume2 size={15}/>}
+            <span className="mono">{muted?'SOUND':'MUTE'}</span>
+          </button>
+          <button type="button" onClick={togglePlay} aria-label={paused?'Play background video':'Pause background video'} title={paused?'Play':'Pause'}>
+            {paused?<Play size={15} fill="currentColor"/>:<Pause size={15}/>}
+          </button>
+        </div>
+      )}
     </>
   );
 }
