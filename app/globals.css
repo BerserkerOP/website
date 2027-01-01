@@ -327,3 +327,7 @@ body:has(dialog[open]) .edge-blur,body:has(.is-expanded) .edge-blur{opacity:0}
 .quotes .quote-person img{flex-shrink:0}
 @media(max-width:900px){.quotes{gap:16px}.quotes>div{padding:22px 18px}.quotes blockquote{font-size:20px}}
 @media(max-width:700px){.quotes{grid-template-columns:1fr;gap:20px}.quotes>div{padding:26px 24px}.quotes blockquote{font-size:22px}}
+
+/* Clean solid hero background (no sky image or clouds). */
+.hero{background:var(--bg)}
+.hero:before,.hero:after{content:none!important;display:none!important;background:none!important}
