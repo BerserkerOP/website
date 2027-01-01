@@ -27,34 +27,6 @@ export function HeroAtmosphere(){
   return <div ref={ref} className="night-sky" aria-hidden="true">{Array.from({length:62},(_,i)=><i key={i} className="sky-star" style={{left:`${(i*37.71+7)%100}%`,top:`${(i*19.37+3)%76}%`,width:i%9===0?3:1.5,height:i%9===0?3:1.5,animationDelay:`-${i%11}s`,animationDuration:`${5+i%5}s`}}/>)}<span className="shooting-star"/><span className="shooting-star second-shooting"/></div>;
 }
 
-export function HeroVideo(){
-  const ref=useRef<HTMLVideoElement>(null);
-  const reduce=useReducedMotion();
-  useEffect(()=>{
-    const v=ref.current;
-    if(!v) return;
-    if(reduce){v.pause();return;}
-    v.muted=true;
-    const p=v.play();
-    if(p&&typeof p.catch==='function') p.catch(()=>{});
-  },[reduce]);
-  return (
-    <div className="hero-video-bg" aria-hidden="true">
-      <video
-        ref={ref}
-        src="/hero-bg.mp4"
-        poster="/clear-sky.webp"
-        autoPlay={!reduce}
-        muted
-        loop
-        playsInline
-        preload="auto"
-      />
-      <span className="hero-video-scrim"/>
-    </div>
-  );
-}
-
 export function EdgeBlur(){
   const [active,setActive]=useState(false);
   useEffect(()=>{let frame=0;const update=()=>{frame=0;setActive(window.scrollY>80 && window.scrollY+window.innerHeight<document.documentElement.scrollHeight-36)};const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};update();window.addEventListener('scroll',scroll,{passive:true});return()=>{window.removeEventListener('scroll',scroll);cancelAnimationFrame(frame)}},[]);
